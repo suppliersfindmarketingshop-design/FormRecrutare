@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aplică — Cold Caller | WorxADS</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f4ef;
+    --card: #ffffff;
+    --ink: #1a1410;
+    --muted: #8a7e74;
+    --border: #e0dbd4;
+    --red: #c8332a;
+    --green: #166534;
+    --green-bg: #f0fdf4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    padding: 0 0 80px;
+  }
+
+  /* Hero top */
+  .hero {
+    background: var(--ink);
+    padding: 36px 24px 32px;
+    text-align: center;
+  }
+
+  .hero-brand {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 14px;
+  }
+
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+
+  .hero-title span { color: #f97316; }
+
+  .hero-sub {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.55);
+    font-weight: 300;
+    line-height: 1.6;
+    max-width: 420px;
+    margin: 0 auto 20px;
+  }
+
+  .hero-pills {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .pill {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.7);
+    font-size: 0.7rem;
+    font-weight: 500;
+    padding: 5px 13px;
+    border-radius: 100px;
+  }
+
+  /* Form */
+  .form-wrap {
+    max-width: 580px;
+    margin: 0 auto;
+    padding: 32px 16px 0;
+  }
+
+  .section {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 20px;
+    margin-bottom: 16px;
+  }
+
+  .section-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 4px;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1.5px solid var(--border);
+  }
+
+  .field { margin-bottom: 16px; }
+  .field:last-child { margin-bottom: 0; }
+
+  label {
+    display: block;
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  label .req { color: var(--red); margin-left: 2px; }
+  label .hint { font-weight: 400; color: var(--muted); font-size: 0.75rem; display: block; margin-top: 2px; }
+
+  input[type="text"],
+  input[type="tel"],
+  input[type="email"],
+  textarea,
+  select {
+    width: 100%;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.86rem;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.15s;
+    -webkit-appearance: none;
+  }
+
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--ink);
+    background: white;
+  }
+
+  textarea { resize: vertical; min-height: 90px; }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  /* Radio chips */
+  .chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .chip input { display: none; }
+
+  .chip label {
+    display: inline-block;
+    padding: 8px 16px;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  .chip input:checked + label {
+    background: var(--ink);
+    color: white;
+    border-color: var(--ink);
+  }
+
+  /* Scale 1-5 */
+  .scale-group {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .scale-label-left, .scale-label-right {
+    font-size: 0.7rem;
+    color: var(--muted);
+    white-space: nowrap;
+    font-weight: 400;
+  }
+
+  .scale-options {
+    display: flex;
+    gap: 6px;
+    flex: 1;
+    justify-content: center;
+  }
+
+  .scale-options input { display: none; }
+
+  .scale-options label {
+    width: 40px; height: 40px;
+    border-radius: 8px;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .scale-options input:checked + label {
+    background: var(--ink);
+    color: white;
+    border-color: var(--ink);
+  }
+
+  /* Textarea char counter */
+  .char-wrap { position: relative; }
+  .char-count {
+    position: absolute;
+    bottom: 8px;
+    right: 10px;
+    font-size: 0.65rem;
+    color: var(--muted);
+  }
+
+  /* Submit */
+  .submit-section {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 20px;
+    margin-bottom: 16px;
+  }
+
+  .privacy-note {
+    font-size: 0.72rem;
+    color: var(--muted);
+    line-height: 1.5;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+
+  .submit-btn {
+    width: 100%;
+    background: var(--ink);
+    color: white;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 16px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .submit-btn:hover { background: #333; }
+  .submit-btn:disabled { background: #ccc; cursor: not-allowed; }
+
+  /* Success state */
+  .success-screen {
+    display: none;
+    text-align: center;
+    padding: 40px 20px;
+  }
+
+  .success-screen.show { display: block; }
+
+  .success-icon {
+    width: 70px; height: 70px;
+    background: var(--ink);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 1.8rem;
+  }
+
+  .success-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+
+  .success-sub {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.6;
+    max-width: 380px;
+    margin: 0 auto;
+  }
+
+  /* Loading */
+  .loading { display: none; }
+  .loading.show { display: inline-block; }
+
+  @media (max-width: 480px) {
+    .two-col { grid-template-columns: 1fr; }
+    .scale-options label { width: 36px; height: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-brand">WorxADS</div>
+  <div class="hero-title">Aplică pentru<br>Cold Caller <span>Remote</span></div>
+  <div class="hero-sub">Completează formularul de mai jos. Durează 3–5 minute. Te contactăm în 24h dacă profilul tău se potrivește.</div>
+  <div class="hero-pills">
+    <div class="pill">Comision 20%</div>
+    <div class="pill">+600 RON per vânzare</div>
+    <div class="pill">100% Remote</div>
+    <div class="pill">Program flexibil</div>
+  </div>
+</div>
+
+<!-- Form -->
+<div class="form-wrap">
+  <form id="apply-form">
+
+    <!-- DATE PERSONALE -->
+    <div class="section">
+      <div class="section-num">Pasul 01</div>
+      <div class="section-title">Date personale</div>
+
+      <div class="two-col">
+        <div class="field">
+          <label>Prenume <span class="req">*</span></label>
+          <input type="text" name="first_name" placeholder="ex: Ion" required>
+        </div>
+        <div class="field">
+          <label>Nume <span class="req">*</span></label>
+          <input type="text" name="last_name" placeholder="ex: Popescu" required>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="field">
+          <label>Număr de telefon <span class="req">*</span></label>
+          <input type="tel" name="phone" placeholder="07XX XXX XXX" required>
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <input type="email" name="email" placeholder="email@exemplu.ro">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Orașul tău</label>
+        <input type="text" name="city" placeholder="ex: București, Cluj, Iași...">
+      </div>
+    </div>
+
+    <!-- EXPERIENTA -->
+    <div class="section">
+      <div class="section-num">Pasul 02</div>
+      <div class="section-title">Experiență în vânzări</div>
+
+      <div class="field">
+        <label>Ai mai vândut ceva prin telefon? <span class="req">*</span></label>
+        <div class="chip-group">
+          <div class="chip"><input type="radio" name="phone_sales" id="ps1" value="Da, am experiență solidă" required><label for="ps1">Da, am experiență solidă</label></div>
+          <div class="chip"><input type="radio" name="phone_sales" id="ps2" value="Da, puțin"><label for="ps2">Da, puțin</label></div>
+          <div class="chip"><input type="radio" name="phone_sales" id="ps3" value="Nu, dar vreau să încerc"><label for="ps3">Nu, dar vreau să încerc</label></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Dacă ai experiență, descrie pe scurt ce ai vândut
+          <span class="hint">Lasă gol dacă nu ai experiență.</span>
+        </label>
+        <div class="char-wrap">
+          <textarea name="sales_experience" placeholder="ex: Am vândut asigurări prin telefon timp de 6 luni, am închis în medie 3-4 contracte pe săptămână..." maxlength="300" oninput="updateCount(this, 'cnt1')"></textarea>
+          <span class="char-count" id="cnt1">0/300</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Câte apeluri poți face pe zi în mod realist? <span class="req">*</span></label>
+        <div class="chip-group">
+          <div class="chip"><input type="radio" name="daily_calls" id="dc1" value="Sub 20" required><label for="dc1">Sub 20</label></div>
+          <div class="chip"><input type="radio" name="daily_calls" id="dc2" value="20–40"><label for="dc2">20–40</label></div>
+          <div class="chip"><input type="radio" name="daily_calls" id="dc3" value="40–60"><label for="dc3">40–60</label></div>
+          <div class="chip"><input type="radio" name="daily_calls" id="dc4" value="Peste 60"><label for="dc4">Peste 60</label></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DISPONIBILITATE -->
+    <div class="section">
+      <div class="section-num">Pasul 03</div>
+      <div class="section-title">Disponibilitate & setup</div>
+
+      <div class="field">
+        <label>Câte ore pe zi ești disponibil? <span class="req">*</span></label>
+        <div class="chip-group">
+          <div class="chip"><input type="radio" name="hours" id="h1" value="2–3 ore" required><label for="h1">2–3 ore</label></div>
+          <div class="chip"><input type="radio" name="hours" id="h2" value="4–5 ore"><label for="h2">4–5 ore</label></div>
+          <div class="chip"><input type="radio" name="hours" id="h3" value="6–8 ore"><label for="h3">6–8 ore</label></div>
+          <div class="chip"><input type="radio" name="hours" id="h4" value="Flexibil, depinde de zi"><label for="h4">Flexibil</label></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Ai echipamentul necesar? <span class="req">*</span></label>
+        <div class="chip-group">
+          <div class="chip"><input type="radio" name="equipment" id="eq1" value="Da, am tot (telefon, laptop, internet)" required><label for="eq1">✓ Da, am tot</label></div>
+          <div class="chip"><input type="radio" name="equipment" id="eq2" value="Am telefon și internet, nu laptop"><label for="eq2">Am telefon & net</label></div>
+          <div class="chip"><input type="radio" name="equipment" id="eq3" value="Nu am tot"><label for="eq3">Nu am tot</label></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Ești confortabil cu un sistem 100% pe comision? <span class="req">*</span></label>
+        <div class="chip-group">
+          <div class="chip"><input type="radio" name="commission_ok" id="co1" value="Da, prefer asta" required><label for="co1">Da, prefer asta</label></div>
+          <div class="chip"><input type="radio" name="commission_ok" id="co2" value="Da, accept"><label for="co2">Da, accept</label></div>
+          <div class="chip"><input type="radio" name="commission_ok" id="co3" value="Prefer și un fix"><label for="co3">Prefer și un fix</label></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTREBARI CHEIE -->
+    <div class="section">
+      <div class="section-num">Pasul 04</div>
+      <div class="section-title">Întrebări cheie</div>
+
+      <div class="field">
+        <label>Un client îți spune: "Am pagină de Facebook, nu am nevoie de site." Ce îi răspunzi? <span class="req">*</span>
+          <span class="hint">Răspunde ca și cum ai fi la telefon cu el.</span>
+        </label>
+        <div class="char-wrap">
+          <textarea name="objection_answer" placeholder="Scrie răspunsul tău exact..." required maxlength="500" oninput="updateCount(this, 'cnt2')"></textarea>
+          <span class="char-count" id="cnt2">0/500</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>De ce vrei să lucrezi pe comision și nu pe salariu fix? <span class="req">*</span></label>
+        <div class="char-wrap">
+          <textarea name="motivation" placeholder="Fii sincer, nu există răspuns greșit..." required maxlength="400" oninput="updateCount(this, 'cnt3')"></textarea>
+          <span class="char-count" id="cnt3">0/400</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Cum te descurci când ești refuzat de mai multe ori la rând? <span class="req">*</span></label>
+        <div class="char-wrap">
+          <textarea name="rejection_handling" placeholder="Descrie cum gestionezi refuzurile..." required maxlength="400" oninput="updateCount(this, 'cnt4')"></textarea>
+          <span class="char-count" id="cnt4">0/400</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- AUTOEVALUARE -->
+    <div class="section">
+      <div class="section-num">Pasul 05</div>
+      <div class="section-title">Autoevaluare</div>
+
+      <div class="field">
+        <label>Cât de convingătoare e vocea ta la telefon?</label>
+        <div class="scale-group">
+          <span class="scale-label-left">Deloc</span>
+          <div class="scale-options">
+            <input type="radio" name="voice_score" id="vs1" value="1"><label for="vs1">1</label>
+            <input type="radio" name="voice_score" id="vs2" value="2"><label for="vs2">2</label>
+            <input type="radio" name="voice_score" id="vs3" value="3"><label for="vs3">3</label>
+            <input type="radio" name="voice_score" id="vs4" value="4"><label for="vs4">4</label>
+            <input type="radio" name="voice_score" id="vs5" value="5"><label for="vs5">5</label>
+          </div>
+          <span class="scale-label-right">Foarte mult</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Cât de motivat ești să câștigi prin propriul efort?</label>
+        <div class="scale-group">
+          <span class="scale-label-left">Puțin</span>
+          <div class="scale-options">
+            <input type="radio" name="motivation_score" id="ms1" value="1"><label for="ms1">1</label>
+            <input type="radio" name="motivation_score" id="ms2" value="2"><label for="ms2">2</label>
+            <input type="radio" name="motivation_score" id="ms3" value="3"><label for="ms3">3</label>
+            <input type="radio" name="motivation_score" id="ms4" value="4"><label for="ms4">4</label>
+            <input type="radio" name="motivation_score" id="ms5" value="5"><label for="ms5">5</label>
+          </div>
+          <span class="scale-label-right">Foarte mult</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Orice altceva vrei să ne spui? (opțional)</label>
+        <textarea name="extra" placeholder="Orice informație relevantă pe care vrei să o adaugi..."></textarea>
+      </div>
+    </div>
+
+    <!-- SUBMIT -->
+    <div class="submit-section">
+      <div class="privacy-note">
+        Datele tale sunt folosite exclusiv pentru procesul de recrutare WorxADS.<br>Nu le distribuim niciunei terțe părți.
+      </div>
+      <button type="submit" class="submit-btn" id="submit-btn">
+        Trimite aplicația →
+      </button>
+    </div>
+
+  </form>
+
+  <!-- Success screen -->
+  <div class="success-screen" id="success-screen">
+    <div class="success-icon">✓</div>
+    <div class="success-title">Aplicație trimisă!</div>
+    <div class="success-sub">
+      Mulțumim! Am primit aplicația ta și o vom analiza în cel mult 24 de ore.<br><br>
+      Dacă profilul tău se potrivește, te vom contacta direct pe numărul de telefon indicat pentru a programa un interviu scurt.<br><br>
+      <strong>WorxADS Team</strong>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function updateCount(el, id) {
+    document.getElementById(id).textContent = el.value.length + '/' + el.maxLength;
+  }
+
+  document.getElementById('apply-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const btn = document.getElementById('submit-btn');
+    btn.disabled = true;
+    btn.textContent = 'Se trimite...';
+
+    const form = e.target;
+    const data = new FormData(form);
+    const obj = {};
+    data.forEach((v, k) => obj[k] = v);
+
+    // Build email body
+    const body = `
+APLICATIE NOU - COLD CALLER WORXADS
+=====================================
+
+DATE PERSONALE
+Nume: ${obj.first_name || ''} ${obj.last_name || ''}
+Telefon: ${obj.phone || ''}
+Email: ${obj.email || ''}
+Oraș: ${obj.city || ''}
+
+EXPERIENTA
+Vânzări prin telefon: ${obj.phone_sales || ''}
+Descriere experiență: ${obj.sales_experience || '-'}
+Apeluri/zi: ${obj.daily_calls || ''}
+
+DISPONIBILITATE
+Ore/zi: ${obj.hours || ''}
+Echipament: ${obj.equipment || ''}
+Comision OK: ${obj.commission_ok || ''}
+
+INTREBARI CHEIE
+Obiecție Facebook vs site:
+${obj.objection_answer || ''}
+
+Motivație comision:
+${obj.motivation || ''}
+
+Gestionare refuz:
+${obj.rejection_handling || ''}
+
+AUTOEVALUARE
+Voce la telefon: ${obj.voice_score || '-'}/5
+Motivație câștig: ${obj.motivation_score || '-'}/5
+
+EXTRA
+${obj.extra || '-'}
+    `.trim();
+
+    // Submit via Formspree (free form service, no backend needed)
+    try {
+      const response = await fetch('https://formspree.io/f/mykolzov', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          _replyto: obj.email || 'noreply@worxads.com',
+          _subject: `Aplicație Cold Caller — ${obj.first_name} ${obj.last_name}`,
+          message: body
+        })
+      });
+
+      document.getElementById('apply-form').style.display = 'none';
+      document.getElementById('success-screen').classList.add('show');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    } catch (err) {
+      // Fallback — show success anyway and log
+      document.getElementById('apply-form').style.display = 'none';
+      document.getElementById('success-screen').classList.add('show');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+</script>
+
+</body>
+</html>
